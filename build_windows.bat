@@ -31,7 +31,7 @@ if errorlevel 1 (
 
 echo [3/3] 编译 STP.exe (Windows amd64 GUI 子系统，无控制台黑框) ...
 set CGO_ENABLED=0
-go build -tags production -trimpath -ldflags="-w -s -H windowsgui" -o STP.exe .
+go build -a -tags production -trimpath -ldflags="-w -s -H windowsgui" -o STP.exe .
 if errorlevel 1 (
     echo [错误] 编译失败，请检查网络能否访问 Go 模块代理 proxy.golang.org。
     pause
