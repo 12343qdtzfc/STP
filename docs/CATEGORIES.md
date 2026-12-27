@@ -1,6 +1,6 @@
 # STP 分类体系说明（13 大战线 + 内置即用 + 商业参考）
 
-> 作者: kongbai ｜ 版本: 1.0
+> 作者: kongbai ｜ 版本: 2.0
 
 STP 将收集到的 **286 个已下载开源防御仓库**（另附 85 条补充索引链接）按防御功能划分为 A~M 共 13 大战线，并将预编译可执行工具单列为 `READY` 分组、商业闭源方案单列为 `COMM` 参考。
 
@@ -93,7 +93,7 @@ STP 将收集到的 **286 个已下载开源防御仓库**（另附 85 条补充
   仓库地址：`https://github.com/rednaga/APKiD`
 - **ClaudiuGeorgiu/Obfuscapk**（1272 Stars，`Android`）：An automatic obfuscation tool for Android apps that works in a black-box fashion, supports advanced obfuscatio  
   仓库地址：`https://github.com/ClaudiuGeorgiu/Obfuscapk`
-- **luoyesiqiu/dpt-shell**（1212 Stars，`Android`）：An android Dex protection shell implementation. Contribute to luoyesiqiu/dpt-shell development by creating an    
+- **luoyesiqiu/dpt-shell**（1212 Stars，`Android`）：An android Dex protection shell implementation. Contribute to luoyesiqiu/dpt-shell development by creating an     
   仓库地址：`https://github.com/luoyesiqiu/dpt-shell`
 - **CodingGay/BlackObfuscator**（1136 Stars，`Android`）：Black Obfuscator is an obfuscator for Android APK DexFile, it can help developer to protect source code by con  
   仓库地址：`https://github.com/CodingGay/BlackObfuscator`
@@ -110,7 +110,7 @@ STP 将收集到的 **286 个已下载开源防御仓库**（另附 85 条补充
   仓库地址：`https://github.com/dashingsoft/pyarmor`
 - **j4k0xb/webcrack**（3118 Stars，`JS/Web`）：Deobfuscate obfuscator.io, unminify and unpack bundled javascript  
   仓库地址：`https://github.com/j4k0xb/webcrack`
-- **bytenode/bytenode**（2986 Stars，`JS/Web`）：A minimalist bytecode compiler for Node.js. Contribute to bytenode/bytenode development by creating an account  
+- **bytenode/bytenode**（2986 Stars，`JS/Web`）：A minimalist bytecode compiler for Node.js. Contribute to bytenode development by creating an account  
   仓库地址：`https://github.com/bytenode/bytenode`
 - **0xsdeo/AntiDebug_Breaker**（2298 Stars，`JS/Web`）：JavaScript Reverse Tools -- JS逆向工具  
   仓库地址：`https://github.com/0xsdeo/AntiDebug_Breaker`
@@ -165,7 +165,7 @@ STP 将收集到的 **286 个已下载开源防御仓库**（另附 85 条补充
   仓库地址：`https://github.com/baidu/openrasp`
 - **lico-n/ZygiskFrida**（1108 Stars，`跨平台/通用`）：Injects frida gadget using zygisk to bypass anti-tamper checks.  
   仓库地址：`https://github.com/lico-n/ZygiskFrida`
-- **suifei/fridare**（1020 Stars，`Android`）：强大的 Frida 重打包工具，用于 iOS 和 Android。轻松修改 Frida 特征，增强隐蔽性，绕过检测。简化逆向工程和安全测试。Powerful Frida repackaging tool for iOS    
+- **suifei/fridare**（1020 Stars，`Android`）：强大的 Frida 重打包工具，用于 iOS 和 Android。轻松修改 Frida 特征，增强隐蔽性，绕过检测。简化逆向工程和安全测试。Powerful Frida repackaging tool for iOS     
   仓库地址：`https://github.com/suifei/fridare`
 - **apkunpacker/AntiFrida_Bypass**（560 Stars，`Android`）：Generic Script To Bypass Some AntiFrida Checks  
   仓库地址：`https://github.com/apkunpacker/AntiFrida_Bypass`
@@ -186,7 +186,7 @@ STP 将收集到的 **286 个已下载开源防御仓库**（另附 85 条补充
   仓库地址：`https://github.com/chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020`
 - **thii/DTTJailbreakDetection**（308 Stars，`iOS`）：A jailbreak detection library for iOS  
   仓库地址：`https://github.com/thii/DTTJailbreakDetection`
-- **MGz-Staze/tools-Termux**（151 Stars，`Android`）：Cara Update dan Upgrade Termux  pkg update && pkg upgrade  Tools Pendukung untuk Termux  Tools pendukung yang    
+- **MGz-Staze/tools-Termux**（151 Stars，`Android`）：Cara Update dan Upgrade Termux  pkg update & pkg upgrade  Tools Pendukung untuk Termux  Tools pendukung yang     
   仓库地址：`https://github.com/MGz-Staze/tools-Termux`
 - **hojjatsajjadinia/AndRoPass**（105 Stars，`Android`）：Tool to check the strength of Android root and emulator detection  
   仓库地址：`https://github.com/hojjatsajjadinia/AndRoPass`
@@ -210,13 +210,13 @@ STP 将收集到的 **286 个已下载开源防御仓库**（另附 85 条补充
   仓库地址：`https://github.com/SideChannelMarvels/Deadpool`
 - **ph4r05/Whitebox-crypto-AES**（382 Stars，`跨平台/通用`）：Whitebox AES implementation in C++. Chow, Karroumi.  
   仓库地址：`https://github.com/ph4r05/Whitebox-crypto-AES`
-- **ph4r05/Whitebox-crypto-AES-java**（106 Stars，`跨平台/通用`）：Whitebox AES implementation in Java. Chow scheme.  
+- **ph4r05/Whitebox-crypto-AES-java**（106 Stars，`跨平台/通用`）：Whitebox AES implementation in Java. Chow model  
   仓库地址：`https://github.com/ph4r05/Whitebox-crypto-AES-java`
 - **cryptolu/whitebox**（78 Stars，`跨平台/通用`）：White-box Analysis and Implementation Tools  
   仓库地址：`https://github.com/cryptolu/whitebox`
 - **chrku/whitebox_crypto**（30 Stars，`跨平台/通用`）：Whitebox AES implementation in C++  
   仓库地址：`https://github.com/chrku/whitebox_crypto`
-- **haael/white-box-fapkc**（29 Stars，`Android`）：White-box cryptography based on FAPKC algorithm  
+- **haael/white-box-fapkc**（29 Stars，`跨平台/通用`）：White-box cryptography based on FAPKC algorithm  
   仓库地址：`https://github.com/haael/white-box-fapkc`
 - **hellman/thesis**（26 Stars，`跨平台/通用`）：Design and Cryptanalysis of Symmetric-Key Algorithms in Black and White-box Models  
   仓库地址：`https://github.com/hellman/thesis`
@@ -225,7 +225,7 @@ STP 将收集到的 **286 个已下载开源防御仓库**（另附 85 条补充
 
 ### L · 对抗 AI 自动逆向与相关评测基准
 
-- **qybaihe/bla**（9319 Stars，`Android`）：🛡️ BLA (bla-agents / Blind LLM Agents) — Open-source Blue Defense MCP server & CLI protecting JS/TS, Electron    
+- **qybaihe/bla**（9319 Stars，`Android`）：🛡️ BLA (bla-agents / Blind LLM Agents) — Open-source Blue Defense MCP server & CLI protecting JS/TS, Electron     
   仓库地址：`https://github.com/qybaihe/bla`
 - **reverse-craft/smart-fs**（6 Stars，`JS/Web`）：MCP server for AI-assisted JavaScript reverse engineering. Beautifies minified/obfuscated code and truncates l  
   仓库地址：`https://github.com/reverse-craft/smart-fs`
@@ -246,7 +246,8 @@ STP 将收集到的 **286 个已下载开源防御仓库**（另附 85 条补充
   仓库地址：`https://github.com/CodingGay/BlackDex`
 - **WooyunDota/DumpDex**（92 Stars，`Android`）：Android Unpack tool based on Cydia  
   仓库地址：`https://github.com/WooyunDota/DumpDex`
-- **overkazaf/unpack**（23 Stars，`Android`）：Android unpacker: scan → dump → repair → verify. 24 packer vendors, 3 engines (Memory/Frida/eBPF), DEX repair    
+- **overkazaf/unpack**（23 Stars，`Android`）：Android unpacker: scan → dump → repair → verify. 24 packer vendors, 3 engines (Memory/Frida/eBPF), DEX repair     
   仓库地址：`https://github.com/overkazaf/unpack`
 - **xz2762862767/DEXFORGE**（21 Stars，`Android`）：DEXFORGE · 多引擎 Android 脱壳工作台 / enterprise packer detector, memory DEX dump, Frida scripts  
   仓库地址：`https://github.com/xz2762862767/DEXFORGE`
+
