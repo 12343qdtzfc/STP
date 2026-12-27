@@ -149,7 +149,7 @@ func newRouter() http.Handler {
 
 	// ---------- 管理控制台 API ----------
 	mux.HandleFunc("/api/ui/ping", func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, 200, map[string]interface{}{"ok": true, "name": "STP-Hub", "version": "1.0"})
+		writeJSON(w, 200, map[string]interface{}{"ok": true, "name": "STP-Hub", "version": "2.0"})
 	})
 
 	mux.HandleFunc("/api/ui/state", func(w http.ResponseWriter, r *http.Request) {
@@ -306,7 +306,7 @@ func newRouter() http.Handler {
 
 	// ---------- AI 开放接口（REST 固定格式 + MCP） ----------
 	mux.HandleFunc("/api/v1/ping", func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, 200, map[string]interface{}{"ok": true, "name": "STP-Hub", "version": "1.0", "service_enabled": getCfg().ServiceEnabled})
+		writeJSON(w, 200, map[string]interface{}{"ok": true, "name": "STP-Hub", "version": "2.0", "service_enabled": getCfg().ServiceEnabled})
 	})
 
 	mux.HandleFunc("/api/v1/status", func(w http.ResponseWriter, r *http.Request) {
@@ -315,7 +315,7 @@ func newRouter() http.Handler {
 		}
 		cats := listCategories()
 		writeJSON(w, 200, map[string]interface{}{
-			"ok": true, "service": "STP-Hub", "version": "1.0",
+			"ok": true, "service": "STP-Hub", "version": "2.0",
 			"port": activePort, "service_enabled": true, "categories": cats,
 			"library_root": getCfg().LibraryRoot,
 			"format_doc":   "/api/v1/schema",

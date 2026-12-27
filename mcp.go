@@ -129,7 +129,7 @@ func handleMCPRequest(req rpcRequest) (interface{}, bool) {
 			Result: map[string]interface{}{
 				"protocolVersion": protoVer,
 				"capabilities":    map[string]interface{}{"tools": map[string]interface{}{"listChanged": false}},
-				"serverInfo":      map[string]interface{}{"name": "stp-hub", "title": "STP 防御工具牵引网关", "version": "1.0", "author": "kongbai"},
+				"serverInfo":      map[string]interface{}{"name": "stp-hub", "title": "STP 防御工具牵引网关", "version": "2.0", "author": "kongbai"},
 				"instructions":    mcpInstructions,
 			},
 		}, true
@@ -210,7 +210,7 @@ func callMCPTool(name string, args map[string]interface{}) (string, bool) {
 		cfg := getCfg()
 		info := map[string]interface{}{
 			"service":         "STP 防御工具本地牵引网关",
-			"version":         "1.0",
+			"version": "2.0",
 			"port":            cfg.Port,
 			"library_root":    cfg.LibraryRoot,
 			"categories":      cats,
