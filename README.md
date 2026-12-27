@@ -1,12 +1,12 @@
 # STP — Strongest Protection 防御工具本地牵引网关
 
-![Version](https://img.shields.io/badge/version-1.0-F7B83D)
+![Version](https://img.shields.io/badge/version-2.0-F7B83D)
 ![Author](https://img.shields.io/badge/author-kongbai-0D1013)
 ![Language](https://img.shields.io/badge/language-Go%20%2B%20原生内嵌HTML-5AB0FF)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 > **项目名称**：STP（Strongest Protection，中文代号「御一切」）
-> **版本号**：`1.0`　|　**作者**：**kongbai**
+> **版本号**：`2.0`　|　**作者**：**kongbai**
 > **项目定位**：对标 REA（Reverse Engineer Anything）这类 AI 自动逆向工具包，做一个面向**软件防御 / 反逆向 / 加固保护**的统一本地工具牵引网关。
 
 REA 把 Ghidra、IDA、JADX、Frida 等逆向工具接给一个本地端口交给 AI 调用；**STP 反过来把各类「防御工具」分类收拢到一个本地端口**，让 AI 通过统一固定格式或标准 MCP 协议查工具、调工具、做防护验证，而不用人工翻几百个目录找命令。
@@ -196,7 +196,7 @@ STP/
 ├── gen_icon.py            # 纯 Python 标准库多尺寸 ICO 图标生成器
 ├── build_windows.bat      # Windows 一键构建脚本
 ├── build_linux.sh         # Linux 交叉编译脚本
-├── VERSION                # 当前版本号：1.0
+├── VERSION                # 当前版本号：2.0
 ├── LICENSE                # MIT 许可证（作者 kongbai）
 └── docs/                  # 详细说明文档
     ├── API.md             # 接口与固定格式规范
@@ -217,4 +217,4 @@ STP/
 
 - 网关本体代码许可证：**MIT License**
 - **作者：kongbai**
-- **当前版本：1.0**
+- **当前版本：2.0**

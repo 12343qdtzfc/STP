@@ -1,7 +1,7 @@
 # STP 接口与固定格式规范（API Reference）
 
 - **作者**：kongbai
-- **版本**：1.0
+- **版本**：2.0
 
 STP 对外提供两类 AI 接入协议，二者底层共用同一个工具索引与执行器，行为完全一致。
 
@@ -28,7 +28,7 @@ STP 对外提供两类 AI 接入协议，二者底层共用同一个工具索引
 {
   "ok": true,
   "service": "STP-Hub",
-  "version": "1.0",
+  "version": "2.0",
   "port": 17890,
   "service_enabled": true,
   "categories": [ { "code": "B", "name": "B·Native/LLVM混淆", "count": 35, "ready": 0 } ],
@@ -119,7 +119,7 @@ print(resp["ok"], resp["exit_code"], resp["stdout"], resp["stderr"])
 - **端点**：`POST /mcp`
 - **协议**：Model Context Protocol，Streamable HTTP 传输，JSON-RPC 2.0。
 - **支持的方法**：
-  - `initialize`：返回协议版本、`serverInfo`（`name: stp-hub`, `version: 1.0`, `author: kongbai`）与使用指南 `instructions`。
+  - `initialize`：返回协议版本、`serverInfo`（`name: stp-hub`, `version: 2.0`, `author: kongbai`）与使用指南 `instructions`。
   - `notifications/initialized` 等通知：返回 HTTP `202 Accepted`（无响应体）。
   - `ping`：返回空对象。
   - `tools/list`：返回 6 个牵引工具及其 JSON Schema。
