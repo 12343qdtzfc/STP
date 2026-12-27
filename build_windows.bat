@@ -1,6 +1,6 @@
 @echo off
 REM STP 牵引网关 Windows 一键编译脚本
-REM 作者: kongbai  版本: 1.0
+REM 作者: kongbai  版本: 2.0
 setlocal
 cd /d "%~dp0"
 
