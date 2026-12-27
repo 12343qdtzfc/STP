@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STP · Strongest Protection 牵引网关</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0D1013; --panel:#15191C; --panel2:#1B2025; --line:#262C33;
+  --amber:#F7B83D; --amber-dim:rgba(247,184,61,.14); --text:#E8ECEF; --muted:#8A949E;
+  --green:#3DD68C; --red:#F06A6A; --blue:#5AB0FF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Microsoft YaHei","Segoe UI",system-ui,sans-serif;display:flex;height:100vh;overflow:hidden}
+aside{width:218px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 14px;flex-shrink:0}
+.brand{padding:0 10px 20px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand h1{margin:0;font-size:26px;letter-spacing:2px;color:var(--amber);font-weight:800}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.nav-btn{width:100%;text-align:left;border:0;background:transparent;color:var(--muted);padding:12px 14px;border-radius:11px;cursor:pointer;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:10px;transition:.15s}
+.nav-btn:hover{background:var(--panel2);color:var(--text)}
+.nav-btn.active{background:var(--amber-dim);color:var(--amber);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.on{background:var(--green);box-shadow:0 0 8px rgba(61,214,140,.6)}
+.dot.off{background:var(--red)}
+aside .foot{margin-top:auto;font-size:11px;color:var(--muted);padding:10px}
+main{flex:1;overflow:auto;padding:26px 30px 60px}
+.page{display:none;max-width:1080px}
+.page.active{display:block}
+h2.page-title{margin:0 0 6px;font-size:22px}
+.sub{color:var(--muted);margin:0 0 22px;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.card h3{margin:0 0 14px;font-size:15px;color:var(--amber);display:flex;align-items:center;justify-content:space-between}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+input,select{width:100%;background:#0F1316;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;font-size:14px;outline:none}
+input:focus,select:focus{border-color:var(--amber)}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;border-radius:11px;cursor:pointer;font-size:13px;transition:.15s}
+.btn:hover{border-color:var(--amber);color:var(--amber)}
+.btn.primary{background:var(--amber);color:#15191C;border-color:var(--amber);font-weight:700}
+.btn.primary:hover{filter:brightness(1.08);color:#000}
+.btn.green{background:rgba(61,214,140,.12);color:var(--green);border-color:rgba(61,214,140,.35)}
+.btn.red{background:rgba(240,106,106,.12);color:var(--red);border-color:rgba(240,106,106,.35)}
+.btn.sm{padding:5px 11px;font-size:12px;border-radius:8px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.badge.ready{background:rgba(61,214,140,.12);color:var(--green);border-color:rgba(61,214,140,.3)}
+.badge.amber{background:var(--amber-dim);color:var(--amber);border-color:rgba(247,184,61,.3)}
+pre{background:#0B0E10;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font:12px/1.55 Consolas,"Cascadia Code",monospace;color:#D6E2EE;margin:8px 0 12px;max-height:340px;white-space:pre-wrap;word-break:break-all}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:24px;color:var(--amber)}
+.stat span{color:var(--muted);font-size:12px}
+.tabs-cat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cat-pill{padding:7px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--muted);cursor:pointer;font-size:12px}
+.cat-pill.active{background:var(--amber-dim);color:var(--amber);border-color:var(--amber)}
+.tool-item{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px 16px;margin-bottom:10px}
+.tool-item h4{margin:0;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tool-item p{margin:7px 0 10px;color:var(--muted);font-size:12px}
+code.k{color:var(--blue);font:12px Consolas,monospace}
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:99;padding:30px}
+.modal-mask.show{display:flex}
+.modal{background:var(--panel);border:1px solid var(--amber);border-radius:18px;padding:22px;width:860px;max-width:96vw;max-height:88vh;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+#toast{position:fixed;bottom:24px;right:24px;background:#1C2329;border:1px solid var(--amber);color:var(--amber);padding:12px 20px;border-radius:12px;display:none;z-index:999;font-weight:600}
+.step-ok{color:var(--green);font-weight:600}
+.step-bad{color:var(--red);font-weight:600}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <h1>STP</h1>
+    <p>Strongest Protection<br>防御工具本地牵引网关 v1.0<br>Author: kongbai</p>
+  </div>
+  <button class="nav-btn active" data-page="p-conn">🔗 连接与端口</button>
+  <button class="nav-btn" data-page="p-ai">⚡ 如何让 AI 连接</button>
+  <button class="nav-btn" data-page="p-tools">🛡 分类工具库</button>
+  <button class="nav-btn" data-page="p-logs">📋 调用日志</button>
+  <div class="foot">
+    <div id="side-status">检测状态中…</div>
+    <button class="btn sm" style="margin-top:10px;width:100%" onclick="openFolder()">打开安装目录</button>
+  </div>
+</aside>
+
+<main>
+  <!-- 连接与端口 -->
+  <section class="page active" id="p-conn">
+    <h2 class="page-title">连接与端口设置</h2>
+    <p class="sub">双击 STP.exe 后会自动在本地开启一个牵引服务端口。AI 通过这个端口按统一格式调用工具。</p>
+    <div class="stat-row">
+      <div class="stat"><b id="st-port">-</b><span>当前监听端口</span></div>
+      <div class="stat"><b id="st-ready">-</b><span>开箱即用可执行工具</span></div>
+      <div class="stat"><b id="st-src">-</b><span>已挂载源码仓库</span></div>
+      <div class="stat"><b id="st-total">-</b><span>总索引条目</span></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>服务开关 <span id="svc-badge" class="badge">...</span></h3>
+        <p style="color:var(--muted);font-size:12px;margin-top:0">点「暂停 AI 接入」后，AI 将无法调用工具，但本控制台继续在线，随时可以重新启动。</p>
+        <div class="row">
+          <button class="btn green" id="btn-start" onclick="svcToggle('start')">▶ 启动 AI 接入</button>
+          <button class="btn red" id="btn-stop" onclick="svcToggle('stop')">⏸ 暂停 AI 接入</button>
+        </div>
+        <h3 style="margin-top:22px">端口与网络参数</h3>
+        <label>本地端口号（1024~65535，默认 17890）</label>
+        <div class="row">
+          <input id="cfg-port" type="number" min="1024" max="65535" style="flex:1">
+          <button class="btn sm" onclick="fillRandomPort()">换个空闲端口</button>
+        </div>
+        <label>监听范围</label>
+        <select id="cfg-bind">
+          <option value="127.0.0.1">仅本机 127.0.0.1（推荐，最安全）</option>
+          <option value="0.0.0.0">允许局域网访问 0.0.0.0（请配合 Token）</option>
+        </select>
+        <label>访问令牌 Token（防其它程序或网页乱调端口）</label>
+        <div class="row">
+          <input id="cfg-token" style="flex:1;font-family:Consolas,monospace">
+          <button class="btn sm" onclick="copyText(document.getElementById('cfg-token').value)">复制</button>
+          <button class="btn sm" onclick="regenToken()">重置</button>
+        </div>
+        <label class="row" style="font-size:13px;color:var(--text);margin-top:14px;cursor:pointer">
+          <input type="checkbox" id="cfg-auth" style="width:auto" checked> 启用 Token 鉴权（强烈建议勾选）
+        </label>
+        <label class="row" style="font-size:13px;color:var(--text);cursor:pointer">
+          <input type="checkbox" id="cfg-autoopen" style="width:auto" checked> 每次打开 STP.exe 自动弹出控制台窗口
+        </label>
+        <div class="row" style="margin-top:20px">
+          <button class="btn primary" onclick="saveConfig()">💾 保存并应用设置</button>
+          <span id="save-tip" style="font-size:12px;color:var(--muted)"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>源码库目录挂载（关联之前下载的 286 个仓库）</h3>
+        <p style="color:var(--muted);font-size:12px;margin-top:0">
+          本 EXE 自带了 UPX、ConfuserEx、ProGuard、JADX、Apktool、dpt-shell 等<b>可直接运行的现成工具</b>。<br>
+          如果你想让 AI 也能翻阅/编译之前下载的 <b>286 个开源防御仓库源码</b>，把解压后的 <code class="k">STP_防御资料库</code> 文件夹路径粘贴到下面：
+        </p>
+        <label>完整资料库目录（例如 D:\Tools\STP_防御资料库）</label>
+        <input id="cfg-lib" placeholder="留空则只用内置现成工具">
+        <p style="color:var(--muted);font-size:11px">小提示：如果把本 EXE 直接放进解压好的 STP_防御资料库 同级目录，会自动识别挂载。</p>
+        <div style="border-top:1px solid var(--line);margin:16px 0"></div>
+        <h3>本机运行环境自检</h3>
+        <div id="env-list" style="font-size:12px;line-height:1.9"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>固定调用格式说明（REST API v1）</h3>
+      <pre id="schema-view">加载中…</pre>
+    </div>
+  </section>
+
+  <!-- AI 连接 -->
+  <section class="page" id="p-ai">
+    <h2 class="page-title">如何让 AI 连接到 STP</h2>
+    <p class="sub">下面的地址和配置都会随着你修改的端口与 Token 实时更新，改完点对应「复制」发给你的 AI 即可。</p>
+    <div class="card">
+      <h3>1. 一键自检 AI 接入链路 <button class="btn primary sm" onclick="selfTestMCP()">开始自检</button></h3>
+      <p style="color:var(--muted);font-size:12px;margin-top:0">自动模拟 AI 客户端完成 initialize 握手 → 拉取工具清单 tools/list → 试调 stp_overview 三步流程。</p>
+      <div id="mcp-test-result" style="font-size:13px;color:var(--muted)">尚未测试</div>
+    </div>
+
+    <div class="card">
+      <h3>MCP 直连地址（推荐） <button class="btn sm" onclick="copyText(mcpUrl())">复制地址</button></h3>
+      <pre id="mcp-url-box"></pre>
+      <p style="color:var(--muted);font-size:12px;margin:0">地址里已经带了 token 参数，AI 客户端不用额外配请求头就能直接连。连上后 AI 会看到 6 个牵引工具（查分类、搜工具、查详情、跑现成工具、执行构建命令、读源码说明），先查再调，不会一次塞满上下文。</p>
+    </div>
+
+    <div class="card">
+      <h3>方式 A：Codex 配置文件 <button class="btn sm" onclick="copyPre('cfg-codex')">复制配置</button></h3>
+      <p style="color:var(--muted);font-size:12px;margin-top:0">把下面内容追加到 Codex 的 <code class="k">config.toml</code>（Windows 通常在 <code class="k">C:\Users\你的用户名\.codex\config.toml</code>）后重启 Codex：</p>
+      <pre id="cfg-codex"></pre>
+    </div>
+
+    <div class="card">
+      <h3>方式 B：Claude Code 命令 <button class="btn sm" onclick="copyPre('cfg-claude')">复制命令</button></h3>
+      <pre id="cfg-claude"></pre>
+    </div>
+
+    <div class="card">
+      <h3>方式 C：通用 MCP JSON（Cherry Studio / Cursor / 其它 MCP 客户端） <button class="btn sm" onclick="copyPre('cfg-json')">复制 JSON</button></h3>
+      <pre id="cfg-json"></pre>
+    </div>
+
+    <div class="card">
+      <h3>方式 D：不支持 MCP 的 AI —— 直接发「纯 HTTP 提示词」给它 <button class="btn sm" onclick="copyPre('cfg-prompt')">复制整段提示词</button></h3>
+      <p style="color:var(--muted);font-size:12px;margin-top:0">只要这个 AI 能运行命令（curl / Python）就能调用你的 STP，直接复制下面整段话发给 AI：</p>
+      <pre id="cfg-prompt"></pre>
+    </div>
+  </section>
+
+  <!-- 分类工具库 -->
+  <section class="page" id="p-tools">
+    <h2 class="page-title">分类工具库</h2>
+    <p class="sub">286 个开源防御仓库按 13 大战线分类 + 内置现成可执行工具 + 27 家商业方案参考。点「调用测试」可以直接试跑内置工具。</p>
+    <div class="row" style="margin-bottom:12px">
+      <input id="q-input" placeholder="搜索工具名、简介、关键词（如 frida、ollvm、反调试、白盒）…" style="flex:1" oninput="debounceLoadTools()">
+      <select id="kind-sel" style="width:170px" onchange="loadTools()">
+        <option value="all">全部类型</option>
+        <option value="ready">仅现成即用</option>
+        <option value="source">仅开源源码</option>
+        <option value="commercial">商业参考</option>
+      </select>
+    </div>
+    <div class="tabs-cat" id="cat-pills"></div>
+    <div id="tool-count" style="font-size:12px;color:var(--muted);margin-bottom:10px"></div>
+    <div id="tool-list"></div>
+  </section>
+
+  <!-- 日志 -->
+  <section class="page" id="p-logs">
+    <h2 class="page-title">调用日志 <button class="btn sm" onclick="loadLogs()">刷新</button></h2>
+    <p class="sub">记录每一次 AI 或手动对工具的调用，方便核对 AI 到底执行了什么操作。</p>
+    <div class="card">
+      <table><thead><tr><th style="width:70px">时间</th><th style="width:120px">来源</th><th style="width:220px">目标工具</th><th style="width:70px">结果</th><th style="width:80px">耗时</th><th>输出摘要</th></tr></thead><tbody id="log-tbody"></tbody></table>
+    </div>
+  </section>
+</main>
+
+<!-- 工具详情/试调模态框 -->
+<div class="modal-mask" id="modal-mask" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="row" style="justify-content:space-between">
+      <h3 id="m-title" style="margin:0;color:var(--amber)"></h3>
+      <button class="btn sm" onclick="closeModal()">✕ 关闭</button>
+    </div>
+    <div id="m-body" style="margin-top:12px;font-size:13px"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+let CUR_TOKEN = new URLSearchParams(location.search).get('token') || '';
+let STATE = null;
+let ACTIVE_CAT = 'READY';
+let TOOLS_CACHE = [];
+let TOOL_MAP = {};
+
+async function api(path, method='GET', body=null) {
+  const opt = {method, headers: {'Content-Type':'application/json'}};
+  if (CUR_TOKEN) opt.headers['X-STP-Token'] = CUR_TOKEN;
+  if (body) opt.body = JSON.stringify(body);
+  const r = await fetch(path, opt);
+  return await r.json();
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  setTimeout(()=>{ t.style.display='none'; }, 2600);
+}
+function esc(s) {
+  return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function copyText(t) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(t).then(()=>toast('已复制到剪贴板 ✔')).catch(()=>fallbackCopy(t));
+  } else fallbackCopy(t);
+}
+function fallbackCopy(t){
+  const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+  try{document.execCommand('copy'); toast('已复制到剪贴板 ✔');}catch(e){toast('复制失败，请手动选择复制');}
+  document.body.removeChild(ta);
+}
+function copyPre(id){ copyText(document.getElementById(id).innerText); }
+
+document.querySelectorAll('.nav-btn').forEach(btn=>{
+  btn.onclick = () => {
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.page).classList.add('active');
+    if (btn.dataset.page === 'p-tools') loadTools();
+    if (btn.dataset.page === 'p-logs') loadLogs();
+  };
+});
+
+function mcpUrl() {
+  if (!STATE) return '';
+  return `http://127.0.0.1:${STATE.config.port}/mcp?token=${encodeURIComponent(STATE.config.token)}`;
+}
+function baseUrl() {
+  if (!STATE) return '';
+  return `http://127.0.0.1:${STATE.config.port}`;
+}
+
+async function loadState() {
+  const r = await api('/api/ui/state');
+  if (!r.ok) { toast('状态读取失败：' + (r.error||'')); return; }
+  STATE = r;
+  const c = r.config;
+  document.getElementById('st-port').textContent = r.port;
+  document.getElementById('st-ready').textContent = r.ready_count;
+  document.getElementById('st-src').textContent = r.mounted_source_count + ' / 286';
+  document.getElementById('st-total').textContent = r.total_tools;
+  document.getElementById('cfg-port').value = c.port;
+  document.getElementById('cfg-bind').value = c.bind_addr;
+  document.getElementById('cfg-token').value = c.token;
+  document.getElementById('cfg-auth').checked = c.auth_enabled;
+  document.getElementById('cfg-autoopen').checked = c.auto_open_window;
+  document.getElementById('cfg-lib').value = c.library_root || '';
+  const sb = document.getElementById('svc-badge');
+  sb.textContent = c.service_enabled ? '● AI 接入运行中' : '⏸ AI 接入已暂停';
+  sb.className = 'badge ' + (c.service_enabled ? 'ready' : '');
+  document.getElementById('side-status').innerHTML = `<span class="dot ${c.service_enabled?'on':'off'}"></span> AI端口 ${c.port} ${c.service_enabled?'开放中':'已暂停'}<br>内置工具就绪 ${r.ready_count} 个`;
+  const envNames = [['java','Java / JDK（ProGuard/Apktool/JADX/dpt 需要）'],['python','Python'],['python3','Python3'],['node','Node.js'],['git','Git'],['dotnet','.NET SDK']];
+  let eh = '';
+  for (const [k, label] of envNames) {
+    const ok = !!r.env[k];
+    eh += `<div><span style="color:${ok?'var(--green)':'var(--muted)'}">${ok?'● 已就绪':'○ 未检测到'}</span> &nbsp; ${label}</div>`;
+  }
+  document.getElementById('env-list').innerHTML = eh;
+
+  // 更新 AI 配置文本
+  document.getElementById('mcp-url-box').textContent = mcpUrl();
+  document.getElementById('cfg-codex').textContent =
+`[mcp_servers.stp]
+url = "${mcpUrl()}"
+startup_timeout_sec = 30.0
+tool_timeout_sec = 180.0`;
+  document.getElementById('cfg-claude').textContent = `claude mcp add --transport http stp "${mcpUrl()}"`;
+  document.getElementById('cfg-json').textContent = JSON.stringify({
+    mcpServers: { stp: { url: mcpUrl(), headers: { Authorization: 'Bearer ' + c.token } } }
+  }, null, 2);
+  const hdr = c.auth_enabled ? `Authorization: Bearer ${c.token}` : '(已关闭Token鉴权，可不填)';
+  document.getElementById('cfg-prompt').textContent =
+`你现在可以通过我电脑上运行的【STP 防御工具牵引网关】调用防御工具。请严格按下面的固定格式与流程操作，不要瞎猜工具 ID：
+
+【一、接入地址】
+基础地址：${baseUrl()}
+MCP 地址（支持 MCP 时优先用）：${mcpUrl()}
+HTTP 请求头：Authorization: ${hdr} ，Content-Type: application/json
+
+【二、固定调用格式】
+1. 查分类：GET ${baseUrl()}/api/v1/categories
+2. 搜工具：GET ${baseUrl()}/api/v1/tools?q=关键词&category=分类代码&limit=20
+   （分类代码：READY=内置现成工具；A=规范；B=Native/LLVM混淆；C=.NET混淆；D=Android加固；E=JS/Python混淆；F=加壳与虚拟化；G=反调试；H=反Hook与RASP；I=Root检测；J=反篡改；K=白盒；L=抗AI；M=自测工具）
+3. 查工具详情：GET "${baseUrl()}/api/v1/tools?id=工具ID"
+4. 统一调用接口：POST ${baseUrl()}/api/v1/invoke
+   请求体固定 JSON：{"tool_id":"ready:upx","action":"run","args":["--version"],"timeout_sec":60}
+   action 三种取值：run=运行现成工具（传 args 数组）；exec=在工具目录执行 command 字符串；read=读 README
+   响应固定 JSON：{"ok":true,"exit_code":0,"stdout":"...","stderr":"...","duration_ms":10}
+
+【三、使用规则】
+- 先搜索确认 tool_id 和说明，再调用；现成工具（ready:upx、ready:confuserex-cli 等）可直接 run。
+- 源码类工具（kind=source）必须先挂载源码目录并查看 README 后再编译构建，禁止盲目运行未审查的第三方脚本。
+- 对我电脑上的文件做加壳/混淆前必须先备份原文件，建议用 -o 输出到新文件。`;
+
+  const sr = await api('/api/v1/schema');
+  document.getElementById('schema-view').textContent = JSON.stringify(sr, null, 2);
+}
+
+function fillRandomPort() {
+  document.getElementById('cfg-port').value = Math.floor(18000 + Math.random()*20000);
+}
+function regenToken() {
+  const chars = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = ''; for (let i=0;i<24;i++) s += chars[Math.floor(Math.random()*chars.length)];
+  document.getElementById('cfg-token').value = s;
+}
+
+async function saveConfig() {
+  const body = {
+    port: parseInt(document.getElementById('cfg-port').value, 10),
+    bind_addr: document.getElementById('cfg-bind').value,
+    token: document.getElementById('cfg-token').value.trim(),
+    auth_enabled: document.getElementById('cfg-auth').checked,
+    service_enabled: STATE.config.service_enabled,
+    library_root: document.getElementById('cfg-lib').value.trim(),
+    auto_open_window: document.getElementById('cfg-autoopen').checked
+  };
+  document.getElementById('save-tip').textContent = '正在应用…';
+  const r = await api('/api/ui/config', 'POST', body);
+  if (!r.ok) {
+    document.getElementById('save-tip').textContent = '保存失败：' + r.error;
+    toast('保存失败：' + r.error);
+    return;
+  }
+  document.getElementById('save-tip').textContent = '已保存 ✔';
+  toast('设置已保存并生效 ✔');
+  CUR_TOKEN = body.token;
+  if (r.rebind) {
+    document.getElementById('save-tip').textContent = '端口已切换，正在跳转到新端口页面…';
+    setTimeout(()=>{ window.location.href = r.new_url; }, 700);
+  } else {
+    await loadState();
+  }
+}
+
+async function svcToggle(action) {
+  const r = await api('/api/ui/service', 'POST', {action});
+  if (r.ok) { toast(action==='start' ? 'AI 接入服务已启动 ▶' : 'AI 接入服务已暂停（控制台仍在线）'); await loadState(); }
+}
+async function openFolder() { await api('/api/ui/open-folder'); }
+
+async function selfTestMCP() {
+  const box = document.getElementById('mcp-test-result');
+  box.innerHTML = '测试中…';
+  const url = '/mcp?token=' + encodeURIComponent(STATE.config.token);
+  async function rpc(method, params, id) {
+    const res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream'}, body: JSON.stringify({jsonrpc:'2.0', id, method, params})});
+    return res.status + ':' + JSON.stringify(await res.json());
+  }
+  try {
+    const r1 = await rpc('initialize', {protocolVersion:'2024-11-05', capabilities:{}, clientInfo:{name:'STP-SelfTest',version:'1.0'}}, 1);
+    const ok1 = r1.includes('stp-hub');
+    const r2 = await rpc('tools/list', {}, 2);
+    const ok2 = r2.includes('stp_run_tool');
+    const r3 = await rpc('tools/call', {name:'stp_overview', arguments:{}}, 3);
+    const ok3 = r3.includes('categories');
+    box.innerHTML = `<div class="${ok1?'step-ok':'step-bad'}">${ok1?'✔':'✘'} 第1步 initialize 握手 ${ok1?'成功':'失败'}</div>` +
+      `<div class="${ok2?'step-ok':'step-bad'}">${ok2?'✔':'✘'} 第2步 tools/list 获取牵引工具 ${ok2?'成功':'失败'}</div>` +
+      `<div class="${ok3?'step-ok':'step-bad'}">${ok3?'✔':'✘'} 第3步 tools/call 试调工具目录 ${ok3?'成功':'失败'}</div>` +
+      (ok1&&ok2&&ok3 ? '<p style="color:var(--green)">全链路正常！直接把上面的 MCP 地址发给 AI 即可连接。</p>' : '<p style="color:var(--red)">若提示 503 请先点击「启动 AI 接入」；若提示鉴权失败请检查 Token。</p>');
+  } catch (e) {
+    box.innerHTML = `<span class="step-bad">测试异常：${esc(e.message)}</span>`;
+  }
+}
+
+let debounceTimer = null;
+function debounceLoadTools() { clearTimeout(debounceTimer); debounceTimer = setTimeout(()=>{ ACTIVE_CAT='ALL'; renderCatPills(); loadTools(); }, 250); }
+
+function renderCatPills() {
+  if (!STATE) return;
+  const box = document.getElementById('cat-pills');
+  let html = `<span class="cat-pill ${ACTIVE_CAT==='ALL'?'active':''}" onclick="setCat('ALL')">全部 (${STATE.total_tools})</span>`;
+  for (const c of STATE.categories) {
+    html += `<span class="cat-pill ${ACTIVE_CAT===c.code?'active':''}" onclick="setCat('${c.code}')">${esc(c.name)} (${c.count})</span>`;
+  }
+  box.innerHTML = html;
+}
+function setCat(code) { ACTIVE_CAT = code; renderCatPills(); loadTools(); }
+
+async function loadTools() {
+  if (!STATE) await loadState();
+  renderCatPills();
+  const q = document.getElementById('q-input').value;
+  const kind = document.getElementById('kind-sel').value;
+  // 拉全部用于本地分页展示（406 条体积很小）
+  const r = await api(`/api/v1/tools?q=${encodeURIComponent(q)}&kind=${encodeURIComponent(kind)}&limit=500`);
+  let list = r.tools || [];
+  if (ACTIVE_CAT !== 'ALL') {
+    list = list.filter(t => ACTIVE_CAT === 'READY' ? (t.kind==='ready' && t.bundled) : t.category_code === ACTIVE_CAT);
+  }
+  TOOLS_CACHE = list;
+  TOOL_MAP = {};
+  list.forEach(t => TOOL_MAP[t.id] = t);
+  document.getElementById('tool-count').textContent = `当前筛选出 ${list.length} 个工具条目`;
+  const box = document.getElementById('tool-list');
+  if (!list.length) { box.innerHTML = '<p style="color:var(--muted)">没有匹配的工具。</p>'; return; }
+  box.innerHTML = list.map(t => {
+    const kb = t.kind==='ready' ? '<span class="badge ready">开箱即用</span>' : t.kind==='source' ? (t.available?'<span class="badge ready">源码已挂载</span>':'<span class="badge">源码未挂载</span>') : t.kind==='commercial'?'<span class="badge amber">商业参考</span>':'<span class="badge">链接收录</span>';
+    return `<div class="tool-item">
+      <h4><span class="badge">${esc(t.category_code)}</span> ${esc(t.name)} ${kb} ${t.platforms.map(p=>`<span class="badge">${esc(p)}</span>`).join('')}</h4>
+      <p>${esc(t.description)}</p>
+      <div class="row" style="justify-content:space-between">
+        <span style="font-size:11px;color:var(--muted)">${esc(t.status_note)} ${t.deps.length?('· 依赖: '+t.deps.join(',')):''}</span>
+        <div class="row">
+          <button class="btn sm" onclick="openToolModal('${esc(t.id)}', false)">详情 / 用法</button>
+          ${t.kind==='ready' ? `<button class="btn sm primary" onclick="openToolModal('${esc(t.id)}', true)">调用测试</button>` : `<button class="btn sm" onclick="openToolModal('${esc(t.id)}', 'exec')">命令调试</button>`}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openToolModal(id, mode) {
+  const t = TOOL_MAP[id];
+  if (!t) return;
+  document.getElementById('m-title').textContent = t.name;
+  const defaultArgs = t.id==='ready:upx' ? '--version' : t.id==='ready:confuserex-cli' ? '--help' : '';
+  let runHtml = '';
+  if (mode) {
+    runHtml = `<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px">
+      <h4 style="margin:0 0 8px;color:var(--amber)">${mode==='exec' ? '在工具目录执行命令（action=exec）' : '在线调用测试（action=run）'}</h4>
+      ${mode==='exec'
+        ? `<label>Shell 命令</label><input id="m-cmd" value="dir">`
+        : `<label>命令行参数（用空格分隔，如 -9 app.exe 或 --version）</label><input id="m-args" value="${esc(defaultArgs)}">`}
+      <div class="row" style="margin-top:12px"><button class="btn primary" onclick="doInvoke('${esc(t.id)}','${mode===true?'run':'exec'}')">▶ 执行</button></div>
+      <pre id="m-out" style="margin-top:12px">（输出将显示在这里）</pre>
+    </div>`;
+  }
+  document.getElementById('m-body').innerHTML = `
+    <p style="color:var(--muted)">${esc(t.description)}</p>
+    <div style="font-size:12px;line-height:1.9">
+      <div>ID：<code class="k">${esc(t.id)}</code></div>
+      <div>状态：${esc(t.status_note)}</div>
+      <div>本机目录：${esc(t.resolved_dir || '（未挂载）')}</div>
+      <div>执行入口：${esc(t.resolved_entry || '无')}</div>
+      <div>GitHub/官网：<span style="color:var(--blue)">${esc(t.url || '—')}</span></div>
+    </div>
+    ${runHtml}
+    <h4 style="margin:14px 0 6px">README 摘要</h4>
+    <pre id="m-readme">加载中…</pre>
+  `;
+  document.getElementById('modal-mask').classList.add('show');
+  api(`/api/v1/tools?id=${encodeURIComponent(id)}`).then(r => {
+    document.getElementById('m-readme').textContent = r.readme_excerpt || '（暂无 README，源码工具需先挂载目录）';
+  });
+}
+function closeModal() { document.getElementById('modal-mask').classList.remove('show'); }
+
+async function doInvoke(id, action) {
+  const out = document.getElementById('m-out');
+  out.textContent = '执行中…';
+  let body = {tool_id: id, action, timeout_sec: 60};
+  if (action === 'run') {
+    const s = document.getElementById('m-args').value.trim();
+    body.args = s ? s.match(/(?:[^\s"]+|"[^"]*")+/g).map(x=>x.replace(/^"|"$/g,'')) : [];
+  } else {
+    body.command = document.getElementById('m-cmd').value;
+  }
+  const r = await api('/api/ui/invoke', 'POST', body);
+  out.textContent = `退出码 exit_code: ${r.exit_code} | 耗时: ${r.duration_ms}ms\n${r.error ? '错误: '+r.error+'\n' : ''}${r.stdout||''}${r.stderr ? '\n[stderr]\n'+r.stderr : ''}`;
+}
+
+async function loadLogs() {
+  const r = await api('/api/ui/logs');
+  const logs = (r.logs || []).slice().reverse();
+  document.getElementById('log-tbody').innerHTML = logs.length ? logs.map(l =>
+    `<tr><td>${esc(l.time)}</td><td>${esc(l.source)}</td><td style="word-break:break-all">${esc(l.target)}</td><td style="color:${l.ok?'var(--green)':'var(--red)'}">${l.ok?'成功':'失败('+l.exit_code+')'}</td><td>${l.duration_ms}ms</td><td style="word-break:break-all;color:var(--muted)">${esc(l.detail)}</td></tr>`
+  ).join('') : '<tr><td colspan="6" style="color:var(--muted)">暂无调用记录，去「分类工具库」试跑一个工具或让 AI 调用试试。</td></tr>';
+}
+
+loadState().then(()=>{ renderCatPills(); loadTools(); });
+setInterval(()=>{ if (document.getElementById('p-logs').classList.contains('active')) loadLogs(); }, 3000);
+</script>
+</body>
+</html>
