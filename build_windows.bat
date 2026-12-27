@@ -15,16 +15,18 @@ echo [1/3] 生成多尺寸图标 icon.ico ...
 if not exist icon.ico (
     where python >nul 2>nul
     if errorlevel 1 (
-        echo [提示] 未找到 Python，尝试跳过图标生成。
+        echo [提示] 未找到 Python，跳过 EXE 文件资源图标生成（托盘图标已内嵌）。
     ) else (
         python gen_icon.py
     )
 )
 
-echo [2/3] 生成 Windows 资源文件 rsrc.syso ...
-go run github.com/akavel/rsrc@v0.10.2 -ico icon.ico -o rsrc.syso -arch amd64
+echo [2/3] 生成 Windows 资源文件 rsrc_windows_amd64.syso ...
+del /q rsrc_windows_amd64.syso 2>nul
+go run github.com/akavel/rsrc@v0.10.2 -ico icon.ico -o rsrc_windows_amd64.syso -arch amd64
 if errorlevel 1 (
-    echo [警告] 图标资源生成失败，将继续编译无内嵌图标的版本。
+    del /q rsrc_windows_amd64.syso 2>nul
+    echo [警告] 图标资源生成失败，将继续编译（托盘图标已内嵌，不受影响）。
 )
 
 echo [3/3] 编译 STP.exe (Windows amd64 GUI 子系统，无控制台黑框) ...

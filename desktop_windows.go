@@ -3,7 +3,6 @@
 package main
 
 import (
-	_ "embed"
 	"fmt"
 	"os"
 	"os/exec"
@@ -13,9 +12,6 @@ import (
 
 	"github.com/getlantern/systray"
 )
-
-//go:embed icon.ico
-var trayIconBytes []byte
 
 func openConsoleWindow(url string) {
 	// 优先用 Edge / Chrome 的 --app= 模式打开成无地址栏的独立桌面窗口

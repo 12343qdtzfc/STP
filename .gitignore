@@ -4,6 +4,7 @@ stp_test_linux
 stp-linux
 *.exe
 rsrc.syso
+rsrc_windows_amd64.syso
 icon.ico
 
 # 运行时配置（含本地随机 Token，切勿提交到公开仓库）
